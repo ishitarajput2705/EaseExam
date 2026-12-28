@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EaseExam - Gamification & Motivation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+                  url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .pulse {
+      animation: pulse 1s infinite;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+  <div class="bg-white bg-opacity-90 p-10 rounded-lg shadow-lg max-w-lg w-full text-center">
+    <h1 class="text-3xl font-bold text-blue-700 mb-6">Gamification & Motivation</h1>
+    <p class="text-gray-700 mb-6">Tap the button as fast as you can in <strong>10 seconds</strong> to win a badge!</p>
+
+    <button id="tapButton" onclick="startGame()" class="px-8 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition pulse">Start Game</button>
+
+    <div id="gameArea" class="hidden mt-8">
+      <h2 class="text-2xl font-bold mb-4">Taps: <span id="tapCount">0</span></h2>
+      <button id="clickButton" onclick="tap()" class="px-10 py-5 bg-green-500 text-white rounded-full hover:bg-green-600 transition text-xl">TAP!</button>
+      <div class="mt-4 text-gray-600">Time Left: <span id="timer">10</span> sec</div>
+    </div>
+
+    <div id="resultArea" class="hidden mt-8">
+      <h2 class="text-2xl font-bold mb-4" id="resultMessage"></h2>
+      <div id="badge" class="mt-4 hidden">
+        <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Badge" class="w-20 mx-auto">
+        <p class="text-green-600 font-semibold mt-2">You earned a Focus Badge!</p>
+      </div>
+      <button onclick="restartGame()" class="mt-6 px-6 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+    let timeLeft = 10;
+    let timerInterval;
+
+    function startGame() {
+      document.getElementById('tapButton').classList.add('hidden');
+      document.getElementById('gameArea').classList.remove('hidden');
+      count = 0;
+      timeLeft = 10;
+      document.getElementById('tapCount').innerText = count;
+      document.getElementById('timer').innerText = timeLeft;
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timer').innerText = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function tap() {
+      count++;
+      document.getElementById('tapCount').innerText = count;
+    }
+
+    function endGame() {
+      document.getElementById('gameArea').classList.add('hidden');
+      document.getElementById('resultArea').classList.remove('hidden');
+      let resultText = '';
+      if (count >= 20) {
+        resultText = "Amazing Speed!";
+        document.getElementById('badge').classList.remove('hidden');
+      } else if (count >= 10) {
+        resultText = "Good Job! Keep Practicing!";
+      } else {
+        resultText = "Don't Worry, Try Again!";
+      }
+      document.getElementById('resultMessage').innerText = resultText;
+    }
+
+    function restartGame() {
+      document.getElementById('resultArea').classList.add('hidden');
+      document.getElementById('badge').classList.add('hidden');
+      document.getElementById('tapButton').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>

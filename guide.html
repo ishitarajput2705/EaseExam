@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guided Breathing - EaseExam</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #b2dfdb, #80cbc4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #004d40;
+    }
+
+    .circle {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 6px solid #004d40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      transition: opacity 0.3s ease;
+    }
+
+    .start-btn {
+      margin-top: 40px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #004d40;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .start-btn:hover {
+      background-color: #00251a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="circle" id="breathCircle">Ready?</div>
+  <div class="message" id="message">Click start to begin</div>
+  <button class="start-btn" onclick="startBreathing()">Start</button>
+
+  <script>
+    const message = document.getElementById('message');
+    const circle = document.getElementById('breathCircle');
+
+    function startBreathing() {
+      let phase = 0;
+      const steps = [
+        { text: 'Breathe In', duration: 4000 },
+        { text: 'Hold', duration: 2000 },
+        { text: 'Breathe Out', duration: 4000 },
+        { text: 'Hold', duration: 2000 }
+      ];
+
+      function runBreathCycle() {
+        const current = steps[phase];
+        message.innerText = current.text;
+        circle.style.animation = 'breathe ${current.duration}ms ease-in-out';
+        phase = (phase + 1) % steps.length;
+        setTimeout(runBreathCycle, current.duration);
+      }
+
+      runBreathCycle();
+    }
+  </script>
+  
+
+</body>
+</html>

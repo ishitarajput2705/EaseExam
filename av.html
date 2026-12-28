@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EaseExam - Exam Anxiety Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url(https://kffhealthnews.org/wp-content/uploads/sites/2/2017/02/khnoncall-2-2.jpg)
+        no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #0077b6;
+      margin-bottom: 1.5rem;
+    }
+
+    .question {
+      margin-bottom: 1rem;
+    }
+
+    .question p {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    label {
+      margin-right: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 10px 20px;
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #005f87;
+    }
+
+    #anxietyResult {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #0077b6;
+    }
+
+    #nextStep {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    #nextStep a {
+      display: inline-block;
+      margin: 8px;
+      padding: 10px 18px;
+      text-decoration: none;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .green { background: #2e7d32; color: white; }
+    .green:hover { background: #1b5e20; }
+
+    .yellow { background: #fbc02d; color: black; }
+    .yellow:hover { background: #f9a825; }
+
+    .red { background: #d32f2f; color: white; }
+    .red:hover { background: #b71c1c; }
+
+    .purple { background: #5e35b1; color: white; }
+    .purple:hover { background: #4527a0; }
+
+    /* Toast Animation */
+    @keyframes slideIn {
+      0% { transform: translateY(100%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .toast {
+      animation: slideIn 0.5s ease-out forwards;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: white;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Exam Anxiety Quiz</h1>
+    <form id="anxietyQuiz">
+      <div class="question">
+        <p>1. Do you feel nervous thinking about exams?</p>
+        <label><input type="radio" name="q1" value="yes" /> Yes</label>
+        <label><input type="radio" name="q1" value="no" /> No</label>
+      </div>
+      <div class="question">
+        <p>2. Do you have trouble sleeping before exams?</p>
+        <label><input type="radio" name="q2" value="yes" /> Yes</label>
+        <label><input type="radio" name="q2" value="no" /> No</label>
+      </div>
+      <div class="question">
+        <p>3. Does your mind go blank during an exam?</p>
+        <label><input type="radio" name="q3" value="yes" /> Yes</label>
+        <label><input type="radio" name="q3" value="no" /> No</label>
+      </div>
+      <div class="question">
+        <p>4. Do you feel pressured to perform well on exams?</p>
+        <label><input type="radio" name="q4" value="yes" /> Yes</label>
+        <label><input type="radio" name="q4" value="no" /> No</label>
+      </div>
+      <div class="question">
+        <p>5. Do you experience symptoms like a racing heart or sweating during exams?</p>
+        <label><input type="radio" name="q5" value="yes" /> Yes</label>
+        <label><input type="radio" name="q5" value="no" /> No</label>
+      </div>
+      <div class="question">
+        <p>6. Do you struggle to focus or recall information during exams?</p>
+        <label><input type="radio" name="q6" value="yes" /> Yes</label>
+        <label><input type="radio" name="q6" value="no" /> No</label>
+      </div>
+      <div class="text-center">
+        <button type="button" class="btn" onclick="submitAnxietyQuiz()">Submit Quiz</button>
+      </div>
+    </form>
+
+    <div id="anxietyResult"></div>
+    <div id="nextStep"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    function submitAnxietyQuiz() {
+      const form = document.forms['anxietyQuiz'];
+      let score = 0;
+      for (let i = 1; i <= 6; i++) {
+        const answer = form[`q${i}`].value;
+        if (answer === 'yes') score++;
+      }
+
+      let result = '';
+      let toastMsg = '';
+      let toastColor = '';
+      let nextHTML = '';
+
+      if (score <= 2) {
+        result = "Low Exam Anxiety. Great job!";
+        toastMsg = "Low anxiety detected.";
+        toastColor = "#2e7d32";
+        nextHTML = `<a href="timer.html" class="green">Go to Study Planner</a>`;
+      } else if (score <= 4) {
+        result = "Mild Exam Anxiety. Practice calming techniques!";
+        toastMsg = "Mild anxiety detected.";
+        toastColor = "#fbc02d";
+        nextHTML = `<a href="guide.html" class="yellow">Try Breathing Exercises</a>`;
+      } else {
+        result = "High Exam Anxiety. Use meditation and track your rest!";
+        toastMsg = "High anxiety detected!";
+        toastColor = "#d32f2f";
+        nextHTML = `
+          <a href="guide.html" class="red">Start Meditation</a>
+          <a href="sleep.html" class="purple">Track Your Sleep</a>
+        `;
+      }
+
+      document.getElementById('anxietyResult').innerText = result;
+      document.getElementById('nextStep').innerHTML = nextHTML;
+
+      const toast = document.getElementById('toast');
+      toast.textContent = toastMsg;
+      toast.style.background = toastColor;
+      toast.style.display = 'block';
+
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+  </script>
+</body>
+</html>

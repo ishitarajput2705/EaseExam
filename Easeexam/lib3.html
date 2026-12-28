@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EaseExam - Resource Library</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f0f4f8;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .controls {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .controls input, .controls select {
+      padding: 10px 15px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+    .card h3 {
+      font-size: 1.3em;
+      margin-bottom: 10px;
+      color: #0077cc;
+    }
+    .card p {
+      color: #555;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .button {
+      background-color: #0077cc;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 1em;
+      cursor: pointer;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+    .button:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>EaseExam - Resource Library</h1>
+
+  <div class="controls">
+    <input type="text" id="search-bar" placeholder="Search resources..." onkeyup="filterResources()">
+    <select id="category-filter" onchange="filterResources()">
+      <option value="All">All Categories</option>
+      <option value="Academic">Academic</option>
+      <option value="Mental Health">Mental Health</option>
+      <option value="Tips">Tips</option>
+    </select>
+  </div>
+
+  <div class="grid" id="resource-grid">
+    <!-- Resources will load here -->
+  </div>
+
+  <script>
+    const resources = [
+      {
+        title: "Wikipedia - Exam Anxiety",
+        description: "General research and understanding about exam anxiety.",
+        category: "Mental Health",
+        link: "https://www.wikipedia.org/"
+      },
+      {
+        title: "KidsHealth - Test Anxiety (for Teens)",
+        description: "Supportive information specifically for teenagers dealing with test anxiety.",
+        category: "Mental Health",
+        link: "https://kidshealth.org/"
+      },
+      {
+        title: "Cognitive Test Anxiety Research",
+        description: "Academic study on how anxiety affects academic performance.",
+        category: "Academic",
+        link: "https://www.wikipedia.org/"
+      },
+      {
+        title: "Pomodoro Study Tips",
+        description: "Learn how to boost your focus with Pomodoro technique.",
+        category: "Tips",
+        link: "https://en.wikipedia.org/wiki/Pomodoro_Technique"
+    },
+      {
+        title: "Mindfulness Exercises",
+        description: "Short exercises to stay calm during exam preparation.",
+        category: "Mental Health",
+        link: "https://positivepsychology.com/mindfulness-exercises-techniques-activities/"
+      }
+    ];
+
+    const grid = document.getElementById('resource-grid');
+
+    function displayResources(resourceList) {
+      grid.innerHTML = '';
+      resourceList.forEach(resource => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <h3>${resource.title}</h3>
+          <p>${resource.description}</p>
+          <a href="${resource.link}" target="_blank" class="button">Visit Resource</a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterResources() {
+      const searchInput = document.getElementById('search-bar').value.toLowerCase();
+      const category = document.getElementById('category-filter').value;
+      const filteredResources = resources.filter(resource => {
+        const matchesSearch = resource.title.toLowerCase().includes(searchInput) ||
+                              resource.description.toLowerCase().includes(searchInput);
+        const matchesCategory = category === "All" || resource.category === category;
+        return matchesSearch && matchesCategory;
+      });
+      displayResources(filteredResources);
+    }
+
+    // Initial Load
+    displayResources(resources);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EaseExam - Gamification Hub with Medals</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{
+      font-family: 'Segoe UI';
+      background:
+       linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(https://kffhealthnews.org/wp-content/uploads/sites/2/2017/02/khnoncall-2-2.jpg) no-repeat center center/cover;
+       background-size: cover;
+      }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .pulse {
+      animation: pulse 1s infinite;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+  <!-- Game Selection Screen -->
+  <div id="menuScreen" class="bg-white bg-opacity-90 p-8 rounded-lg shadow-lg max-w-lg w-full text-center">
+    <h1 class="text-3xl font-bold text-blue-700 mb-6">Choose Your Game</h1>
+    <div class="space-y-6">
+      <button onclick="showGame('tap')" class="w-full px-8 py-4 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition text-xl pulse">
+        Tap Speed Challenge
+      </button>
+      <button onclick="showGame('memory')" class="w-full px-8 py-4 bg-green-500 text-white rounded-full hover:bg-green-600 transition text-xl pulse">
+        Memory Match Challenge
+      </button>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="mt-8">
+      <h2 class="text-2xl font-semibold text-blue-600 mb-2">Leaderboard</h2>
+      <p class="text-gray-700">Best Taps: <span id="bestTaps">0</span> <span id="tapMedal"></span></p>
+      <p class="text-gray-700">Best Memory Matches: <span id="bestMatches">0</span> <span id="memoryMedal"></span></p>
+    </div>
+  </div>
+
+  <!-- Tap Speed Game -->
+  <div id="tapGame" class="hidden bg-white bg-opacity-90 p-8 rounded-lg shadow-lg max-w-lg w-full text-center">
+    <h1 class="text-3xl font-bold text-blue-700 mb-6">Tap Speed Challenge</h1>
+    <p class="text-gray-700 mb-6">Tap as fast as you can in 10 seconds!</p>
+    <button id="tapStartButton" onclick="startTapGame()" class="px-8 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition pulse">Start Game</button>
+
+    <div id="tapArea" class="hidden mt-8">
+      <h2 class="text-2xl font-bold mb-4">Taps: <span id="tapCount">0</span></h2>
+      <button onclick="tap()" id="tapButton" class="px-10 py-5 bg-green-500 text-white rounded-full hover:bg-green-600 transition text-xl">TAP!</button>
+      <div class="mt-4 text-gray-600">Time Left: <span id="timer">10</span> sec</div>
+    </div>
+
+    <div id="tapResultArea" class="hidden mt-8">
+      <h2 class="text-2xl font-bold mb-4" id="tapResultMessage"></h2>
+      <button onclick="backToMenu()" class="mt-6 px-6 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">Back to Menu</button>
+    </div>
+  </div>
+
+  <!-- Memory Match Game -->
+  <div id="memoryGame" class="hidden bg-white bg-opacity-90 p-8 rounded-lg shadow-lg max-w-lg w-full text-center">
+    <h1 class="text-3xl font-bold text-green-600 mb-6">Memory Match Challenge</h1>
+    <div id="gameBoard" class="grid grid-cols-4 gap-4"></div>
+
+    <div id="memoryMessage" class="text-lg font-semibold text-green-600 mt-6 hidden">You matched all cards! Great focus!</div>
+
+    <button onclick="backToMenu()" class="mt-6 px-6 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition hidden" id="memoryRestartBtn">Back to Menu</button>
+  </div>
+
+  <!-- JavaScript Section -->
+  <script>
+    // Navigation
+    function showGame(game) {
+      document.getElementById('menuScreen').classList.add('hidden');
+      if (game === 'tap') {
+        document.getElementById('tapGame').classList.remove('hidden');
+      } else if (game === 'memory') {
+        document.getElementById('memoryGame').classList.remove('hidden');
+        setupMemoryGame();
+      }
+    }
+
+    function backToMenu() {
+      document.getElementById('tapGame').classList.add('hidden');
+      document.getElementById('memoryGame').classList.add('hidden');
+      document.getElementById('menuScreen').classList.remove('hidden');
+      resetTapGame();
+      updateLeaderboard();
+    }
+
+    // Tap Speed Game Logic
+    let tapCount = 0;
+    let tapTimeLeft = 10;
+    let tapTimerInterval;
+
+    function startTapGame() {
+      document.getElementById('tapStartButton').classList.add('hidden');
+      document.getElementById('tapArea').classList.remove('hidden');
+      tapCount = 0;
+      tapTimeLeft = 10;
+      document.getElementById('tapCount').innerText = tapCount;
+      document.getElementById('timer').innerText = tapTimeLeft;
+
+      tapTimerInterval = setInterval(() => {
+        tapTimeLeft--;
+        document.getElementById('timer').innerText = tapTimeLeft;
+        if (tapTimeLeft <= 0) {
+          clearInterval(tapTimerInterval);
+          endTapGame();
+        }
+      }, 1000);
+    }
+
+    function tap() {
+      tapCount++;
+      document.getElementById('tapCount').innerText = tapCount;
+    }
+
+    function endTapGame() {
+      document.getElementById('tapArea').classList.add('hidden');
+      document.getElementById('tapResultArea').classList.remove('hidden');
+      let resultText = '';
+      if (tapCount >= 20) {
+        resultText = "Amazing Speed!";
+      } else if (tapCount >= 10) {
+        resultText = "Good Job! Keep Practicing!";
+      } else {
+        resultText = "Don't Worry, Try Again!";
+      }
+      document.getElementById('tapResultMessage').innerText = resultText;
+      updateBestTaps(tapCount);
+    }
+
+    function resetTapGame() {
+      clearInterval(tapTimerInterval);
+      document.getElementById('tapArea').classList.add('hidden');
+      document.getElementById('tapResultArea').classList.add('hidden');
+      document.getElementById('tapStartButton').classList.remove('hidden');
+    }
+
+    // Memory Match Game Logic
+    const symbols = ["🍎", "🍎", "⚡", "⚡", "⭐", "⭐", "🌟", "🌟"];
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+    let matchedPairs = 0;
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function setupMemoryGame() {
+      matchedPairs = 0;
+      shuffle(symbols);
+      const board = document.getElementById('gameBoard');
+      board.innerHTML = '';
+      document.getElementById('memoryMessage').classList.add('hidden');
+      document.getElementById('memoryRestartBtn').classList.add('hidden');
+
+      symbols.forEach(symbol => {
+        const card = document.createElement('div');
+        card.className = "w-20 h-20 bg-blue-200 flex items-center justify-center text-2xl font-bold rounded-md card";
+        card.dataset.symbol = symbol;
+        card.innerHTML = "<span class='hidden'>" + symbol + "</span>";
+        card.onclick = () => flipCard(card);
+        board.appendChild(card);
+      });
+    }
+
+    function flipCard(card) {
+      if (lockBoard || card.classList.contains('matched')) return;
+
+      const span = card.querySelector('span');
+      span.classList.remove('hidden');
+      card.classList.add('flipped');
+
+      if (!firstCard) {
+        firstCard = card;
+      } else {
+        secondCard = card;
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      lockBoard = true;
+      if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+        firstCard.classList.add('matched');
+        secondCard.classList.add('matched');
+        matchedPairs++;
+        resetTurn();
+        if (matchedPairs === symbols.length / 2) {
+          document.getElementById('memoryMessage').classList.remove('hidden');
+          document.getElementById('memoryRestartBtn').classList.remove('hidden');
+          updateBestMatches(matchedPairs);
+        }
+      } else {
+        setTimeout(() => {
+          firstCard.querySelector('span').classList.add('hidden');
+          secondCard.querySelector('span').classList.add('hidden');
+          firstCard.classList.remove('flipped');
+          secondCard.classList.remove('flipped');
+          resetTurn();
+        }, 800);
+      }
+    }
+
+    function resetTurn() {
+      [firstCard, secondCard] = [null, null];
+      lockBoard = false;
+    }
+
+    // Leaderboard (LocalStorage + Medal)
+    function updateBestTaps(newTaps) {
+      let bestTaps = localStorage.getItem('bestTaps') || 0;
+      if (newTaps > bestTaps) {
+        localStorage.setItem('bestTaps', newTaps);
+      }
+    }
+
+    function updateBestMatches(newMatches) {
+      let bestMatches = localStorage.getItem('bestMatches') || 0;
+      if (newMatches > bestMatches) {
+        localStorage.setItem('bestMatches', newMatches);
+      }
+    }
+
+    function updateLeaderboard() {
+      const taps = localStorage.getItem('bestTaps') || 0;
+      const matches = localStorage.getItem('bestMatches') || 0;
+      document.getElementById('bestTaps').innerText = taps;
+      document.getElementById('bestMatches').innerText = matches;
+
+      // Medals logic
+      document.getElementById('tapMedal').innerText =
+        taps >= 25 ? "🥇" : taps >= 15 ? "🥈" : taps >= 5 ? "🥉" : "";
+
+      document.getElementById('memoryMedal').innerText =
+        matches >= 4 ? "🥇" : matches >= 3 ? "🥈" : matches >= 2 ? "🥉" : "";
+    }
+
+    // Initialize Leaderboard on page load
+    updateLeaderboard();
+  </script>
+
+</body>
+</html>

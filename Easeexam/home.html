@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EaseExam - Exam Anxiety Support</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5faff;
+      color: #333;
+    }
+    header {
+      background-color: #4db6ac;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header nav ul {
+      list-style: none;
+      display: flex;
+    }
+    header nav ul li {
+      margin-left: 20px;
+    }
+    header nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://t3.ftcdn.net/jpg/02/55/22/68/360_F_255226859_Rhqr5hflr2esVXHQE1sS1bWxmZxs0gWI.jpg') no-repeat center center/cover;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+    .animated-text {
+  font-size: 2rem;
+  margin-top: 20px;
+  animation: fadeInZoom 2s ease-in-out infinite alternate;
+}
+
+@keyframes fadeInZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+    .btn {
+      background-color: #00796b;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background-color: #004d40;
+    }
+    .features, .impact, .community {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .features h2, .impact h2, .community h2 {
+      margin-bottom: 2rem;
+    }
+    .feature-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .card {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 250px;
+    }
+    footer {
+      background-color: #004d40;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    footer a {
+      color: #b2dfdb;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+        <img src="logo.png" style="width: 100px; height: auto"; >
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="gethelp.html">Get Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>EaseExam</h1>
+    <p>"Think Positive = Happy+Motivated+Encoraged+Determined+Strong+Imaginative"</p>
+    <h2 class="animated-text">Welcome to EaseExam!</h2>
+  </section>
+
+  <section class="features">
+    <h2>Our Features</h2>
+    <div class="feature-cards">
+      <div class="card">
+        <h3>Self-Assessment Tools</h3>
+        <p>Quick anxiety quiz and mental wellness checklist.</p>
+        <a href="self.html" class="btn">Start Quiz</a>
+      </div>
+      <div class="card">
+        <h3>Guided Breathing</h3>
+        <p>Relax with calming breathing and meditation sessions.</p>
+        <a href="guide.html" class="btn">Get Started</a>
+      </div>
+      <div class="card">
+        <h3>Study Planner & Timer</h3>
+        <p>Personalized study schedules and Pomodoro timers.</p>
+        <a href="timer.html" class="btn">Build Your Schedule</a>
+      </div>
+      <div class="card">
+        <h3>Resource Library</h3>
+        <p>Access study guides, mental health resources, and more.</p>
+        <a href="lib3.html" class="btn">Find Resources</a>
+      </div>
+      <div class="card">
+        <h3>Gamification & Motivation</h3>
+        <p>Earn badges and rewards for healthy study habits!</p>
+        <a href="game5.html" class="btn">Play Now</a>
+      </div>
+      <div class="card">
+        <h3>Sleep Tracker</h3>
+        <p>Track your sleep quality and set better habits.</p>
+        <a href="sleep.html" class="btn">Track</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact">
+    <h2>Impact</h2>
+    <p>Helping students reduce anxiety, improve focus, and build emotional resilience.</p>
+    <p>Enhancing academic performance through mindful habits and personalized support.</p>
+  </section>
+
+  <section class="community">
+    <h2>User suggestions</h2>
+    <p>Share tips, get encouragement, and stay motivated with EaseExam peers.</p>
+    <a href="suggestions.html" class="btn">Click here</a>
+  </section>
+
+  <footer>
+    <p>©️ 2025 EaseExam | Tech Khiladies</p>
+    <p>
+      <a href="#">Home</a> |
+      <a href="#">resources</a> |
+      <a href="#">Privacy Policy</a>
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sleep Tracker - EaseExam</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(rgba(255,255,255,0.15), rgba(255,255,255,0.15)),
+              url('https://images.pexels.com/photos/7622514/pexels-photo-7622514.jpeg') no-repeat center center fixed;
+         background-size: cover;
+    
+      
+      background-color: #e3f2fd;
+      color: #333;
+      padding: 2rem;
+
+    }
+    .tracker-container { 
+      max-width: 400px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.2);  /* semi-transparent black */
+      backdrop-filter: blur(10px);          /* adds a blur effect */
+      -webkit-backdrop-filter: blur(10px);  /* for Safari */
+      border-radius: 15px;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+    }
+    button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #004d40;
+    }
+    .result {
+      margin-top: 1rem;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="tracker-container">
+  <h1>Sleep Tracker</h1>
+  <label for="sleepTime">Sleep Time:</label>
+  <input type="time" id="sleepTime" required />
+
+  <label for="wakeTime">Wake Up Time:</label>
+  <input type="time" id="wakeTime" required />
+
+  <button onclick="calculateSleep()">Calculate Sleep Duration</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function calculateSleep() {
+    const sleep = document.getElementById('sleepTime').value;
+    const wake = document.getElementById('wakeTime').value;
+    if (!sleep || !wake) {
+      document.getElementById('result').innerText = "Please enter both times.";
+      return;
+    }
+
+    const sleepTime = new Date("1970-01-01T" + sleep + ":00");
+    let wakeTime = new Date("1970-01-01T" + wake + ":00");
+
+    // Handle case where wake time is next day
+    if (wakeTime < sleepTime) {
+      wakeTime.setDate(wakeTime.getDate() + 1);
+    }
+
+    const diff = (wakeTime - sleepTime) / (1000 * 60 * 60);
+    const hours = Math.floor(diff);
+    const minutes = Math.round((diff - hours) * 60);
+
+    document.getElementById('result').innerText =
+      'You slept for ${hours} hour(s) and ${minutes} minute(s).';
+  }
+</script>
+
+</body>
+</html>
